@@ -1,0 +1,28 @@
+# Copy to config.yaml. API credentials are NOT stored here: set the
+# OANDA_API_TOKEN and OANDA_ACCOUNT_ID environment variables instead.
+
+environment: practice        # practice = demo money. "live" also needs `run --live`.
+instruments: [EUR_USD, GBP_USD, USD_JPY]
+granularity: M15             # M1 M5 M15 M30 H1 H4 D
+poll_seconds: 20
+lookback: 250                # candles fetched per decision
+state_dir: state
+
+strategy: ema_trend
+strategy_params:
+  fast: 20
+  slow: 50
+  adx_min: 20                # only enter when the market is trending
+
+risk:
+  risk_per_trade: 0.005      # 0.5% of equity lost if a stop is hit
+  max_open_trades: 3
+  max_daily_loss: 0.02       # -2% on the day: no new entries until tomorrow
+  max_drawdown: 0.10         # -10% from peak: close everything and halt
+  max_leverage: 5
+  max_spread_pips: 2.5
+  sl_atr_mult: 2.0           # stop-loss distance in ATRs
+  tp_atr_mult: 3.0           # take-profit distance in ATRs (0 = none)
+  trail_atr_mult: 0.0        # trailing stop distance in ATRs (0 = off)
+  no_entry_hours_before_weekend: 2
+  flatten_before_weekend: false

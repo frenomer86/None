@@ -1,0 +1,8 @@
+services:
+  forexbot:
+    build: .
+    restart: unless-stopped        # comes back after crashes and reboots
+    env_file: .env                 # OANDA_API_TOKEN, OANDA_ACCOUNT_ID
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./state:/app/state
